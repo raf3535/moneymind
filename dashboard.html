@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyMind AI | Վահանակ</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body class="app-page">
+    <header class="site-header">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MoneyMind AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html" aria-current="page">Վահանակ</a>
+        <a href="#expensesSection">Ծախսեր</a>
+        <a href="chat.html">Օգնական</a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Փոխել գունային ռեժիմը">◐</button>
+        <button id="logoutBtn" class="btn small ghost" type="button" aria-label="Դուրս գալ համակարգից">Դուրս գալ</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-shell">
+      <section class="dashboard-hero reveal">
+        <div>
+          <p class="eyebrow">Ֆինանսական վահանակ</p>
+          <h1>Ձեր դրամական պատկերը</h1>
+          <p id="welcomeText">Բեռնվում է...</p>
+        </div>
+        <a class="btn primary assistant-inline-cta" href="chat.html">Ֆինանսական օգնական</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Հիմնական ցուցանիշներ">
+        <article class="stat-card glass-card reveal">
+          <div class="stat-icon income-icon" aria-hidden="true">↗</div>
+          <span>Ընդհանուր եկամուտ</span>
+          <strong id="totalIncome">0 ֏</strong>
+          <small>Աշխատավարձ + այլ եկամուտ</small>
+        </article>
+        <article class="stat-card glass-card reveal">
+          <div class="stat-icon expense-icon" aria-hidden="true">↘</div>
+          <span>Ընդհանուր ծախսեր</span>
+          <strong id="totalExpenses">0 ֏</strong>
+          <small>Ֆիքսված + փոփոխական + պարտքեր</small>
+        </article>
+        <article class="stat-card glass-card reveal">
+          <div class="stat-icon balance-icon" aria-hidden="true">=</div>
+          <span>Մնացորդ</span>
+          <strong id="remainingBalance">0 ֏</strong>
+          <small>Այս ամսվա ազատ գումարը</small>
+        </article>
+        <article class="stat-card glass-card reveal">
+          <div class="stat-icon savings-icon" aria-hidden="true">%</div>
+          <span>Խնայողության տոկոս</span>
+          <strong id="savingsRate">0%</strong>
+          <small>Մնացորդը եկամտի նկատմամբ</small>
+        </article>
+        <article class="stat-card glass-card reveal score-stat">
+          <div class="score-ring compact-score" id="scoreRing" aria-label="Ֆինանսական առողջության միավոր">
+            <span id="healthScore">0</span>
+          </div>
+          <span>Առողջության միավոր</span>
+          <small id="scoreHelper">Բեռնվում է...</small>
+        </article>
+      </section>
+
+      <section class="dashboard-main-grid">
+        <div class="dashboard-primary">
+          <section class="insights-grid" aria-label="Ամսական ֆինանսական վերլուծություն">
+            <article class="insight-card glass-card reveal">
+              <span>Ամսական դիտարկումներ</span>
+              <div id="monthlyInsights" class="insight-list" aria-live="polite"></div>
+            </article>
+            <article class="insight-card glass-card reveal">
+              <span>Առողջության բացատրություն</span>
+              <strong id="healthExplanation">Բեռնվում է...</strong>
+            </article>
+          </section>
+
+          <section class="charts-grid">
+            <article class="glass-card panel chart-panel reveal">
+              <div class="panel-heading">
+                <h2>Ծախսեր ըստ կատեգորիայի</h2>
+                <span class="pill">կառուցվածք</span>
+              </div>
+              <canvas id="categoryChart" height="220"></canvas>
+            </article>
+            <article class="glass-card panel chart-panel reveal">
+              <div class="panel-heading">
+                <h2>Ամսական ծախսերի միտում</h2>
+                <span class="pill">միտում</span>
+              </div>
+              <canvas id="trendChart" height="220"></canvas>
+            </article>
+          </section>
+        </div>
+
+        <aside class="smart-panel glass-card reveal" aria-label="Խելացի վերլուծություն">
+          <div class="panel-heading">
+            <h2>Խելացի վահանակ</h2>
+            <span class="pill">live</span>
+          </div>
+          <div class="smart-stack">
+            <div class="smart-item">
+              <span>Ամենամեծ կատեգորիա</span>
+              <strong id="biggestExpenseCategory">Ծախսեր դեռ չկան</strong>
+            </div>
+            <div class="smart-item">
+              <span>Խնայողության կանխատեսում</span>
+              <strong id="savingsForecastSummary">Բեռնվում է...</strong>
+            </div>
+            <div class="smart-item">
+              <span>Նպատակի առաջընթաց</span>
+              <strong id="goalProgressText">Նպատակ չկա</strong>
+              <div class="progress-track" aria-hidden="true">
+                <div id="goalProgressBar" class="progress-fill"></div>
+              </div>
+              <small id="goalMonthsText">Լրացրեք խնայողության նպատակը</small>
+            </div>
+            <div class="smart-item">
+              <span>Առաջարկվող ամսական բյուջե</span>
+              <strong id="recommendedBudget">Բեռնվում է...</strong>
+            </div>
+          </div>
+        </aside>
+      </section>
+
+      <section class="content-grid">
+        <article class="glass-card panel reveal">
+          <div class="panel-heading">
+            <h2>Օգտվողի պրոֆիլ</h2>
+            <span class="pill">ամսական</span>
+          </div>
+          <form id="profileForm" class="form-grid">
+            <label>
+              Աշխատավարձ
+              <input type="number" name="salary" min="0" step="1000" placeholder="0" />
+            </label>
+            <label>
+              Այլ եկամուտ
+              <input type="number" name="otherIncome" min="0" step="1000" placeholder="0" />
+            </label>
+            <label>
+              Ֆիքսված ծախսեր
+              <input type="number" name="fixedExpenses" min="0" step="1000" placeholder="0" />
+            </label>
+            <label>
+              Վարկեր
+              <input type="number" name="loans" min="0" step="1000" placeholder="0" />
+            </label>
+            <label>
+              Պարտքեր
+              <input type="number" name="debts" min="0" step="1000" placeholder="0" />
+            </label>
+            <label>
+              Խնայողության նպատակ
+              <input type="number" name="savingsGoal" min="0" step="1000" placeholder="0" />
+            </label>
+            <button class="btn primary full" type="submit">Պահպանել</button>
+          </form>
+          <p id="profileStatus" class="status-text" role="status"></p>
+        </article>
+
+        <article class="glass-card panel reveal">
+          <div class="panel-heading">
+            <h2>Ավելացնել ծախս</h2>
+            <span class="pill">արագ մուտքագրում</span>
+          </div>
+          <form id="expenseForm" class="form-grid">
+            <input type="hidden" name="expenseId" />
+            <label>
+              Նկարագրություն
+              <input type="text" name="title" required placeholder="Օրինակ՝ Սուրճ" />
+            </label>
+            <label>
+              Գումար
+              <input type="number" name="amount" min="0" step="1" required placeholder="0" />
+            </label>
+            <label>
+              Կատեգորիա
+              <select name="category" required>
+                <option value="Food">Սնունդ</option>
+                <option value="Transport">Տրանսպորտ</option>
+                <option value="Entertainment">Ժամանց</option>
+                <option value="Bills">Կոմունալներ</option>
+                <option value="Shopping">Գնումներ</option>
+                <option value="Other">Այլ</option>
+              </select>
+            </label>
+            <label>
+              Ամսաթիվ
+              <input type="date" name="date" required />
+            </label>
+            <button id="expenseSubmitBtn" class="btn primary full" type="submit">Ավելացնել</button>
+          </form>
+          <p id="expenseStatus" class="status-text" role="status"></p>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article id="expensesSection" class="glass-card panel reveal">
+          <div class="panel-heading">
+            <h2>Ծախսեր</h2>
+            <button id="cancelEditBtn" class="btn small ghost hidden" type="button">Չեղարկել</button>
+          </div>
+          <div id="expensesList" class="expenses-list"></div>
+        </article>
+
+        <article class="glass-card panel reveal">
+          <div class="panel-heading">
+            <h2>Խնայողության կանխատեսում</h2>
+          </div>
+          <div class="forecast-grid">
+            <div>
+              <span>Ընթացիկ խնայողություն</span>
+              <strong id="currentSavings">0 ֏</strong>
+            </div>
+            <div>
+              <span>6 ամիս հետո</span>
+              <strong id="sixMonthSavings">0 ֏</strong>
+            </div>
+            <div>
+              <span>1 տարի հետո</span>
+              <strong id="yearSavings">0 ֏</strong>
+            </div>
+          </div>
+          <div id="recommendations" class="recommendations"></div>
+        </article>
+      </section>
+
+      <a class="floating-assistant" href="chat.html" aria-label="Բացել ֆինանսական օգնականը">🤖 Ֆինանսական օգնական</a>
+    </main>
+
+    <script type="module" src="js/dashboard.js"></script>
+  </body>
+</html>

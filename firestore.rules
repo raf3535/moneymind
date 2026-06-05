@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() {
+      return request.auth != null;
+    }
+
+    function ownsUserDoc(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    function validNumber(field) {
+      return field is number && field >= 0;
+    }
+
+    function validProfile() {
+      let allowed = [
+        'displayName',
+        'email',
+        'salary',
+        'otherIncome',
+        'fixedExpenses',
+        'loans',
+        'debts',
+        'savingsGoal',
+        'createdAt',
+        'updatedAt'
+      ];
+
+      return request.resource.data.keys().hasOnly(allowed)
+        && (!('salary' in request.resource.data) || validNumber(request.resource.data.salary))
+        && (!('otherIncome' in request.resource.data) || validNumber(request.resource.data.otherIncome))
+        && (!('fixedExpenses' in request.resource.data) || validNumber(request.resource.data.fixedExpenses))
+        && (!('loans' in request.resource.data) || validNumber(request.resource.data.loans))
+        && (!('debts' in request.resource.data) || validNumber(request.resource.data.debts))
+        && (!('savingsGoal' in request.resource.data) || validNumber(request.resource.data.savingsGoal));
+    }
+
+    function validExpense() {
+      let allowed = ['title', 'amount', 'category', 'date', 'createdAt', 'updatedAt'];
+      let categories = ['Food', 'Transport', 'Entertainment', 'Bills', 'Shopping', 'Other'];
+
+      return request.resource.data.keys().hasOnly(allowed)
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.amount is number
+        && request.resource.data.amount > 0
+        && request.resource.data.category in categories
+        && request.resource.data.date is string
+        && request.resource.data.date.matches('^\\d{4}-\\d{2}-\\d{2}$');
+    }
+
+    match /users/{uid} {
+      allow read: if ownsUserDoc(uid);
+      allow create, update: if ownsUserDoc(uid) && validProfile();
+      allow delete: if false;
+
+      match /expenses/{expenseId} {
+        allow read: if ownsUserDoc(uid);
+        allow create, update: if ownsUserDoc(uid) && validExpense();
+        allow delete: if ownsUserDoc(uid);
+      }
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyMind AI | Խելացի օգնական</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="app-page">
+    <header class="site-header">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MoneyMind AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Վահանակ</a>
+        <a href="dashboard.html#expensesSection">Ծախսեր</a>
+        <a href="chat.html" aria-current="page">Խելացի օգնական</a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Փոխել գունային ռեժիմը">◐</button>
+        <button id="logoutBtn" class="btn small ghost" type="button">Դուրս գալ</button>
+      </nav>
+    </header>
+
+    <main class="chat-layout">
+      <section class="chat-panel glass-card reveal">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Տեղական կանոնային վերլուծություն</p>
+            <h1>Խելացի ֆինանսական օգնական</h1>
+          </div>
+          <div class="panel-actions">
+            <span class="pill">հայերեն</span>
+            <button id="clearChatBtn" class="btn small ghost" type="button">Մաքրել</button>
+          </div>
+        </div>
+
+        <div class="quick-prompts" aria-label="Արագ հարցեր">
+          <button type="button" data-prompt="Ինչպե՞ս կարող եմ ավելի շատ գումար խնայել։">Ինչպե՞ս խնայել</button>
+          <button type="button" data-prompt="Որքա՞ն ժամանակում կհասնեմ իմ խնայողության նպատակին։">Նպատակի ժամկետ</button>
+          <button type="button" data-prompt="Վերլուծիր իմ ծախսերի սովորությունները։">Ծախսերի վերլուծություն</button>
+        </div>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="message assistant">
+            Բարեւ, ես MoneyMind-ի տեղական ֆինանսական օգնականն եմ։ Հարցրեք ձեր բյուջեի, խնայողության, պարտքերի կամ նպատակների մասին։
+          </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading-indicator hidden" aria-live="polite">
+          <span></span>
+          <span></span>
+          <span></span>
+          <strong>Վերլուծվում է...</strong>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea name="question" rows="2" required placeholder="Գրեք ձեր հարցը..."></textarea>
+          <button class="btn primary" type="submit">Ուղարկել</button>
+        </form>
+        <p id="chatStatus" class="status-text"></p>
+      </section>
+    </main>
+
+    <script type="module" src="js/chat.js"></script>
+  </body>
+</html>
