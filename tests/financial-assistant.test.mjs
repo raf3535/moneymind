@@ -85,13 +85,13 @@ test("all local JavaScript modules pass syntax checks", () => {
   ].forEach((file) => execFileSync("node", ["--check", file], { cwd: root, stdio: "pipe" }));
 });
 
-test("assistant has at least 50 financial rules", () => {
-  assert.ok(FINANCIAL_RULES.length >= 50, `Expected at least 50 rules, found ${FINANCIAL_RULES.length}`);
+test("assistant has at least 100 financial rules", () => {
+  assert.ok(FINANCIAL_RULES.length >= 100, `Expected at least 100 rules, found ${FINANCIAL_RULES.length}`);
 });
 
 test("rules cover savings, expense, debt, goal, and health domains", () => {
   const groups = new Set(FINANCIAL_RULES.map((rule) => rule.group));
-  ["savings", "expense", "debt", "goal", "health"].forEach((group) => {
+  ["savings", "expense", "debt", "goal", "health", "car", "rent", "purchase", "budget"].forEach((group) => {
     assert.ok(groups.has(group), `Missing ${group} rules`);
   });
 });
@@ -180,10 +180,50 @@ test("assistant congratulates debt-free users", () => {
 test("dashboard insights expose health explanation, biggest expense, forecast, and budget", () => {
   const insights = getDashboardInsights(healthyProfile, healthyExpenses);
   assert.ok(insights.healthExplanation.length > 10);
+  assert.ok(insights.biggestProblem.length > 10);
+  assert.ok(insights.bestStrength.length > 10);
   assert.ok(insights.biggestExpense.includes("Սնունդ"));
   assert.ok(insights.savingsForecast.includes("12 ամիս"));
+  assert.match(insights.recommendedMonthlySavings, /֏/);
+  assert.ok(insights.debtWarning.length > 10);
   assert.ok(insights.recommendedBudget.text.includes("Առաջարկվող"));
   assert.ok(insights.monthlyInsights.length > 0);
+});
+
+test("assistant handles car buying questions", () => {
+  const answer = askAssistant("Կարո՞ղ եմ մեքենա գնել", healthyProfile, healthyExpenses);
+  assert.ok(answer.includes("մեքեն"));
+  assert.match(answer, /բյուջ|սպասարկ|վառելիք/);
+});
+
+test("assistant handles rent questions", () => {
+  const answer = askAssistant("Կարո՞ղ եմ տուն վարձել", healthyProfile, healthyExpenses);
+  assert.ok(answer.includes("վարձ"));
+  assert.match(answer, /30|35|շեմ|եկամուտ/);
+});
+
+test("assistant handles custom translit Armenian questions", () => {
+  const answer = askAssistant("partq ev vark inch anem", healthyProfile, healthyExpenses);
+  assert.ok(answer.includes("պարտ") || answer.includes("Պարտ"));
+  assert.match(answer, /40\s*000 ֏|5\.9%/);
+});
+
+test("assistant handles low savings case", () => {
+  const answer = askAssistant(
+    "xnayel inchpes",
+    { salary: 200000, otherIncome: 0, fixedExpenses: 150000, loans: 0, debts: 0, savingsGoal: 0 },
+    [{ amount: 45000, category: "Food", date: "2026-06-01" }]
+  );
+  assert.match(answer, /5\.0%|10%|խնայ/);
+});
+
+test("assistant handles high debt case", () => {
+  const answer = askAssistant(
+    "Պարտքերս վտանգավո՞ր են",
+    { salary: 250000, otherIncome: 0, fixedExpenses: 100000, loans: 180000, debts: 60000, savingsGoal: 0 },
+    [{ amount: 50000, category: "Food", date: "2026-06-01" }]
+  );
+  assert.match(answer, /բեռ|ռիսկ|պարտ/);
 });
 
 test("expense validation accepts real user input", () => {
@@ -253,9 +293,17 @@ test("Firestore rules keep data user-scoped", () => {
 
 test("dashboard includes new insight cards", () => {
   const html = read("dashboard.html");
-  ["monthlyInsights", "healthExplanation", "biggestExpenseCategory", "savingsForecastSummary", "recommendedBudget"].forEach((id) => {
+  ["monthlyInsights", "healthExplanation", "biggestProblem", "bestStrength", "biggestExpenseCategory", "recommendedMonthlySavings", "debtWarning", "savingsForecastSummary", "recommendedBudget"].forEach((id) => {
     assert.ok(html.includes(`id="${id}"`), `${id} missing`);
   });
+});
+
+test("chat includes grouped quick questions", () => {
+  const html = read("chat.html");
+  ["Խնայողություն", "Պարտքեր եւ վարկեր", "Նպատակներ", "Ծախսեր", "Կյանքի որոշումներ", "Առողջություն եւ բյուջե"].forEach((label) => {
+    assert.ok(html.includes(label), `${label} group missing`);
+  });
+  assert.ok((html.match(/data-prompt=/g) || []).length >= 30);
 });
 
 test("mobile responsiveness includes insight grid breakpoints", () => {

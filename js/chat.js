@@ -34,8 +34,9 @@ requireAuth(async (user) => {
 
 document.querySelectorAll("[data-prompt]").forEach((button) => {
   button.addEventListener("click", () => {
+    if (sendButton.disabled) return;
     chatForm.elements.question.value = button.dataset.prompt;
-    chatForm.elements.question.focus();
+    chatForm.requestSubmit();
   });
 });
 

@@ -139,8 +139,12 @@ function renderDashboard() {
   setText("sixMonthSavings", formatCurrency(finance.sixMonthSavings));
   setText("yearSavings", formatCurrency(finance.yearSavings));
   setText("healthExplanation", insights.healthExplanation);
+  setText("biggestProblem", insights.biggestProblem);
+  setText("bestStrength", insights.bestStrength);
   setText("biggestExpenseCategory", insights.biggestExpense);
+  setText("recommendedMonthlySavings", insights.recommendedMonthlySavings);
   setText("savingsForecastSummary", insights.savingsForecast);
+  setText("debtWarning", insights.debtWarning);
   setText("recommendedBudget", insights.recommendedBudget.text);
   renderScore(finance.healthScore);
   renderGoalProgress(insights.context);
