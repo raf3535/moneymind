@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyMind AI | Մուտք</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="auth-page">
+    <header class="site-header compact">
+      <a class="brand" href="index.html">
+        <span class="brand-mark">M</span>
+        <span>MoneyMind AI</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" aria-label="Փոխել գունային ռեժիմը">◐</button>
+    </header>
+
+    <main class="auth-layout">
+      <section class="auth-intro reveal">
+        <p class="eyebrow">Բարի գալուստ</p>
+        <h1>Վերահսկեք ձեր ֆինանսները վստահությամբ</h1>
+        <p>Մուտք գործեք կամ ստեղծեք հաշիվ, որպեսզի տվյալները պահպանվեն Firebase Firestore-ում:</p>
+      </section>
+
+      <section class="auth-card glass-card reveal">
+        <div class="tabs" role="tablist" aria-label="Մուտքի տարբերակներ">
+          <button class="tab-btn active" type="button" data-auth-tab="login">Մուտք</button>
+          <button class="tab-btn" type="button" data-auth-tab="register">Գրանցում</button>
+        </div>
+
+        <form id="loginForm" class="form-stack">
+          <label>
+            Էլ. փոստ
+            <input type="email" name="email" autocomplete="email" required placeholder="name@example.com" />
+          </label>
+          <label>
+            Գաղտնաբառ
+            <input type="password" name="password" autocomplete="current-password" required minlength="6" placeholder="Առնվազն 6 նիշ" />
+          </label>
+          <button class="btn primary full" type="submit">Մուտք գործել</button>
+        </form>
+
+        <form id="registerForm" class="form-stack hidden">
+          <label>
+            Անուն
+            <input type="text" name="name" autocomplete="name" required placeholder="Ձեր անունը" />
+          </label>
+          <label>
+            Էլ. փոստ
+            <input type="email" name="email" autocomplete="email" required placeholder="name@example.com" />
+          </label>
+          <label>
+            Գաղտնաբառ
+            <input type="password" name="password" autocomplete="new-password" required minlength="6" placeholder="Առնվազն 6 նիշ" />
+          </label>
+          <button class="btn primary full" type="submit">Ստեղծել հաշիվ</button>
+        </form>
+
+        <p id="authMessage" class="status-text" role="status"></p>
+      </section>
+    </main>
+
+    <script type="module" src="js/auth.js"></script>
+  </body>
+</html>

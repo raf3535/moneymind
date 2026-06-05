@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="hy">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MoneyMind AI | Խելացի օգնական</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Armenian:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="app-page">
+    <header class="site-header">
+      <a class="brand" href="dashboard.html">
+        <span class="brand-mark">M</span>
+        <span>MoneyMind AI</span>
+      </a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Վահանակ</a>
+        <a href="dashboard.html#expensesSection">Ծախսեր</a>
+        <a href="chat.html" aria-current="page">Խելացի օգնական</a>
+        <button class="icon-btn theme-toggle" type="button" aria-label="Փոխել գունային ռեժիմը">◐</button>
+        <button id="logoutBtn" class="btn small ghost" type="button">Դուրս գալ</button>
+      </nav>
+    </header>
+
+    <main class="chat-layout">
+      <section class="chat-panel glass-card reveal">
+        <div class="panel-heading">
+          <div>
+            <p class="eyebrow">Տեղական կանոնային վերլուծություն</p>
+            <h1>Խելացի ֆինանսական օգնական</h1>
+          </div>
+          <div class="panel-actions">
+            <span class="pill">հայերեն</span>
+            <button id="clearChatBtn" class="btn small ghost" type="button">Մաքրել</button>
+          </div>
+        </div>
+
+        <section class="quick-questions" aria-label="Արագ ֆինանսական հարցեր">
+          <div class="section-heading compact-heading">
+            <p class="eyebrow">Արագ հարցեր</p>
+            <h2>Ընտրեք հարցը, եւ օգնականը անմիջապես կվերլուծի տվյալները</h2>
+          </div>
+          <div class="quick-question-grid">
+            <article class="question-group">
+              <h3>Խնայողություն</h3>
+              <button type="button" data-prompt="Ինչպե՞ս ավելի շատ խնայեմ">Ինչպե՞ս ավելի շատ խնայեմ</button>
+              <button type="button" data-prompt="Ամսական ինչքա՞ն կարող եմ խնայել">Ամսական ինչքա՞ն կարող եմ խնայել</button>
+              <button type="button" data-prompt="1 տարում ինչքա՞ն կհավաքեմ">1 տարում ինչքա՞ն կհավաքեմ</button>
+              <button type="button" data-prompt="Խնայողությունս նորմա՞լ է">Խնայողությունս նորմա՞լ է</button>
+              <button type="button" data-prompt="Որտեղի՞ց կարող եմ կրճատել ծախսերը">Որտեղի՞ց կրճատեմ ծախսերը</button>
+            </article>
+            <article class="question-group">
+              <h3>Պարտքեր եւ վարկեր</h3>
+              <button type="button" data-prompt="Պարտքերս վտանգավո՞ր են">Պարտքերս վտանգավո՞ր են</button>
+              <button type="button" data-prompt="Ո՞ր պարտքը փակեմ առաջինը">Ո՞ր պարտքը փակեմ առաջինը</button>
+              <button type="button" data-prompt="Վարկային բեռս շա՞տ է">Վարկային բեռս շա՞տ է</button>
+              <button type="button" data-prompt="Կարո՞ղ եմ նոր վարկ վերցնել">Կարո՞ղ եմ նոր վարկ վերցնել</button>
+              <button type="button" data-prompt="Ինչպե՞ս արագ փակեմ պարտքերս">Ինչպե՞ս արագ փակեմ պարտքերս</button>
+            </article>
+            <article class="question-group">
+              <h3>Նպատակներ</h3>
+              <button type="button" data-prompt="Քանի՞ ամսում կհասնեմ նպատակիս">Քանի՞ ամսում կհասնեմ նպատակիս</button>
+              <button type="button" data-prompt="Նպատակս իրատեսակա՞ն է">Նպատակս իրատեսակա՞ն է</button>
+              <button type="button" data-prompt="Ամսական ինչքա՞ն պետք է դնեմ նպատակիս համար">Ամսական ինչքա՞ն դնեմ նպատակիս</button>
+              <button type="button" data-prompt="Եթե ծախսերս կրճատեմ, քանի՞ ամսում կհասնեմ նպատակիս">Եթե ծախսերս կրճատեմ, ե՞րբ կհասնեմ</button>
+            </article>
+            <article class="question-group">
+              <h3>Ծախսեր</h3>
+              <button type="button" data-prompt="Որտե՞ղ եմ ամենաշատը ծախսում">Որտե՞ղ եմ ամենաշատը ծախսում</button>
+              <button type="button" data-prompt="Ծախսերս շա՞տ են">Ծախսերս շա՞տ են</button>
+              <button type="button" data-prompt="Ո՞ր կատեգորիան պետք է կրճատեմ">Ո՞ր կատեգորիան կրճատեմ</button>
+              <button type="button" data-prompt="Ի՞նչն է իմ ամենամեծ ֆինանսական խնդիրը">Ամենամեծ ֆինանսական խնդիրս</button>
+            </article>
+            <article class="question-group">
+              <h3>Կյանքի որոշումներ</h3>
+              <button type="button" data-prompt="Կարո՞ղ եմ մեքենա գնել">Կարո՞ղ եմ մեքենա գնել</button>
+              <button type="button" data-prompt="Կարո՞ղ եմ տուն վարձել">Կարո՞ղ եմ տուն վարձել</button>
+              <button type="button" data-prompt="Կարո՞ղ եմ մեծ գնում անել">Կարո՞ղ եմ մեծ գնում անել</button>
+              <button type="button" data-prompt="Արժի՞ հիմա պարտք տալ">Արժի՞ հիմա պարտք տալ</button>
+              <button type="button" data-prompt="Արժի՞ հիմա նոր պարտք վերցնել">Արժի՞ նոր պարտք վերցնել</button>
+            </article>
+            <article class="question-group">
+              <h3>Առողջություն եւ բյուջե</h3>
+              <button type="button" data-prompt="Գնահատիր ֆինանսական վիճակս">Գնահատիր վիճակս</button>
+              <button type="button" data-prompt="Ի՞նչ ռիսկեր ունեմ">Ի՞նչ ռիսկեր ունեմ</button>
+              <button type="button" data-prompt="Ինչպե՞ս բարձրացնեմ score-ը">Ինչպե՞ս բարձրացնեմ score-ը</button>
+              <button type="button" data-prompt="Ի՞նչ կլինի 6 ամսից">Ի՞նչ կլինի 6 ամսից</button>
+              <button type="button" data-prompt="Ի՞նչ կլինի 1 տարուց">Ի՞նչ կլինի 1 տարուց</button>
+              <button type="button" data-prompt="Ի՞նչ ամսական բյուջե առաջարկես">Ի՞նչ բյուջե առաջարկես</button>
+              <button type="button" data-prompt="Որքա՞ն ծախսեմ սննդի վրա">Սննդի բյուջե</button>
+              <button type="button" data-prompt="Որքա՞ն ծախսեմ տրանսպորտի վրա">Տրանսպորտի բյուջե</button>
+              <button type="button" data-prompt="Որքա՞ն պահեմ emergency fund-ի համար">Emergency fund-ի չափը</button>
+            </article>
+          </div>
+        </section>
+
+        <div id="chatMessages" class="chat-messages" aria-live="polite">
+          <div class="message assistant">
+            Բարեւ, ես MoneyMind-ի տեղական ֆինանսական օգնականն եմ։ Հարցրեք ձեր բյուջեի, խնայողության, պարտքերի կամ նպատակների մասին։
+          </div>
+        </div>
+
+        <div id="loadingIndicator" class="loading-indicator hidden" aria-live="polite">
+          <span></span>
+          <span></span>
+          <span></span>
+          <strong>Վերլուծվում է...</strong>
+        </div>
+
+        <form id="chatForm" class="chat-form">
+          <textarea name="question" rows="2" required placeholder="Գրեք ձեր հարցը..."></textarea>
+          <button class="btn primary" type="submit">Ուղարկել</button>
+        </form>
+        <p id="chatStatus" class="status-text"></p>
+      </section>
+    </main>
+
+    <script type="module" src="js/chat.js"></script>
+  </body>
+</html>
